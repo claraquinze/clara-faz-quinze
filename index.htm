@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clara & meus quinze — 02.10.2026</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bordô: #7a1f2e;
+      --bordô-escuro: #5c1622;
+      --magenta: #d81b60;
+      --magenta-claro: #fbe9ef;
+      --papel: #fdf6f2;
+      --texto: #5c1622;
+      --branco: #ffffff;
+    }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      color: var(--texto);
+      background: var(--papel);
+      line-height: 1.7;
+    }
+
+    /* ===== FAIXA DE PAPEL PICADO (bandeirinhas recortadas) ===== */
+    .papel-picado {
+      height: 34px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='34' viewBox='0 0 120 34'%3E%3Cpath d='M0 0h120v34H0z' fill='%23fdf6f2'/%3E%3Cpath d='M0 0h20v20L10 34 0 20z' fill='%237a1f2e'/%3E%3Cpath d='M20 0h20v20L30 34 20 20z' fill='%23d81b60'/%3E%3Cpath d='M40 0h20v20L50 34 40 20z' fill='%237a1f2e'/%3E%3Cpath d='M60 0h20v20L70 34 60 20z' fill='%23d81b60'/%3E%3Cpath d='M80 0h20v20L90 34 80 20z' fill='%237a1f2e'/%3E%3Cpath d='M100 0h20v20L110 34 100 20z' fill='%23d81b60'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-size: 120px 34px;
+    }
+
+    /* ===== CAPA (arte limpa, sem texto sobreposto) ===== */
+    .capa {
+      position: relative;
+      height: 100vh;
+      min-height: 650px;
+      background: url('capa-clara.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .capa-conteudo { position:
