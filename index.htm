@@ -43,4 +43,489 @@
       justify-content: center;
       text-align: center;
     }
-    .capa-conteudo { position:
+    .capa-conteudo { position: relative; z-index: 2; }
+
+    /* ===== SETA PARA ROLAR ===== */
+    .capa .seta-rolar {
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--bordô);
+      font-size: 2.2rem;
+      text-decoration: none;
+      animation: flutuar 2s infinite;
+      z-index: 3;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    .capa .seta-rolar:hover { color: var(--magenta); }
+    @keyframes flutuar {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(10px); }
+    }
+
+    /* ===== SEÇÃO DE INFORMAÇÕES DA FESTA ===== */
+    .info-festa {
+      background: var(--magenta-claro);
+      border-radius: 24px;
+      padding: 50px 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(122,31,46,0.15);
+    }
+    .info-festa h2 { font-size: 2rem; color: var(--bordô); margin-bottom: 10px; }
+    .info-festa .linha { width: 80px; height: 3px; background: var(--magenta); margin: 15px auto; }
+    .info-festa .data-destaque { font-size: 1.6rem; color: var(--bordô); font-weight: bold; margin: 20px 0; }
+    .info-festa .info-item {
+      background: var(--branco);
+      padding: 14px 25px;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      margin: 10px auto;
+      max-width: 420px;
+      box-shadow: 0 4px 12px rgba(122,31,46,0.1);
+    }
+    .info-festa .info-item span { margin-left: 8px; }
+    .info-festa .info-item a { color: var(--bordô); text-decoration: underline; }
+    .info-festa .acoes { margin-top: 25px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+    .info-festa .cta {
+      display: inline-block; padding: 14px 40px;
+      background: var(--bordô); color: #fff; text-decoration: none;
+      border-radius: 40px; font-size: 1.1rem; letter-spacing: 1px; transition: 0.3s;
+    }
+    .info-festa .cta:hover { background: var(--magenta); }
+    .info-festa .cta-rsvp {
+      display: inline-block; padding: 14px 40px;
+      background: var(--branco); color: var(--bordô); text-decoration: none;
+      border: 2px solid var(--bordô); border-radius: 40px; font-size: 1.1rem; letter-spacing: 1px; transition: 0.3s;
+    }
+    .info-festa .cta-rsvp:hover { background: var(--magenta-claro); }
+
+    /* ===== SEÇÕES ===== */
+    section { padding: 70px 20px; max-width: 1000px; margin: 0 auto; }
+    .titulo-secao { text-align: center; margin-bottom: 40px; }
+    .titulo-secao h2 { font-size: 2.2rem; color: var(--bordô); }
+    .titulo-secao .linha { width: 80px; height: 3px; background: var(--magenta); margin: 15px auto; }
+    .titulo-secao p { color: #a05a6b; }
+
+    /* ===== CARTA DOS PAIS ===== */
+    .pais {
+      background: var(--magenta-claro);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 10px 30px rgba(122,31,46,0.12);
+      text-align: center;
+      font-size: 1.15rem;
+      font-style: italic;
+    }
+    .pais .assinatura { margin-top: 25px; font-style: normal; font-weight: bold; color: var(--bordô); }
+
+    /* ===== GALERIA DE FOTOS ===== */
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-top: 30px;
+    }
+    .galeria-grid a {
+      display: block;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(122,31,46,0.15);
+      transition: transform 0.3s;
+    }
+    .galeria-grid a:hover { transform: scale(1.03); }
+    .galeria-grid img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox img { max-width: 90%; max-height: 90%; border-radius: 10px; }
+    .lightbox.ativa { display: flex; }
+    .lightbox .fechar {
+      position: absolute; top: 20px; right: 30px;
+      color: #fff; font-size: 2.5rem; cursor: pointer;
+      background: none; border: none;
+    }
+
+    /* ===== LISTA DE PRESENTES ===== */
+    .lista-presentes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+    .cartao-presente {
+      background: var(--magenta-claro); border-radius: 16px; padding: 25px;
+      box-shadow: 0 6px 20px rgba(122,31,46,0.12);
+      text-align: center; border-top: 4px solid var(--magenta);
+    }
+    .cartao-presente .icone img {
+      width: 90px; height: 90px; border-radius: 50%;
+      object-fit: cover; box-shadow: 0 4px 12px rgba(122,31,46,0.2);
+    }
+    .cartao-presente h3 { color: var(--bordô); margin: 10px 0; }
+    .cartao-presente .valor { font-size: 1.6rem; color: var(--bordô-escuro); font-weight: bold; margin: 10px 0; }
+    .cartao-presente p { font-size: 0.95rem; color: #a05a6b; }
+    .cartao-presente .qrcode-presente {
+      width: 110px; height: 110px; margin: 12px auto; background: #fff;
+      border: 2px solid var(--magenta-claro); border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .cartao-presente .qrcode-presente img { width: 100%; height: 100%; object-fit: contain; }
+    .cartao-presente .btn-presente {
+      display: inline-block; margin-top: 15px; padding: 10px 25px;
+      background: var(--bordô); color: #fff; border: none; border-radius: 30px;
+      cursor: pointer; font-size: 0.95rem; text-decoration: none; transition: 0.3s;
+    }
+    .cartao-presente .btn-presente:hover { background: var(--magenta); }
+
+    /* ===== PIX ===== */
+    .pix {
+      background: linear-gradient(135deg, var(--bordô), var(--magenta));
+      border-radius: 24px; padding: 50px 30px; text-align: center; color: #fff;
+    }
+    .pix h2 { font-size: 2rem; margin-bottom: 10px; }
+    .pix .qrcode {
+      width: 220px; height: 220px; margin: 25px auto; background: #fff;
+      border-radius: 16px; padding: 15px; display: flex; align-items: center; justify-content: center;
+    }
+    .pix .qrcode img { max-width: 100%; }
+    .pix .chave {
+      background: rgba(255,255,255,0.2); display: inline-block; padding: 12px 25px;
+      border-radius: 30px; font-size: 1.1rem; margin-top: 10px; word-break: break-all;
+    }
+    .pix .copiar {
+      margin-top: 15px; padding: 12px 30px; background: #fff; color: var(--bordô);
+      border: none; border-radius: 30px; cursor: pointer; font-weight: bold; transition: 0.3s;
+    }
+    .pix .copiar:hover { background: var(--magenta-claro); }
+
+    /* ===== DEPOIMENTOS DOS CONVIDADOS ===== */
+    .depoimentos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 30px; }
+    .depoimento {
+      background: var(--magenta-claro); border-radius: 16px; padding: 25px;
+      box-shadow: 0 6px 20px rgba(122,31,46,0.12); border-left: 4px solid var(--magenta);
+    }
+    .depoimento p { font-style: italic; }
+    .depoimento .autor { margin-top: 15px; font-weight: bold; color: var(--bordô); }
+
+    .form-depoimento {
+      background: var(--magenta-claro); border-radius: 16px; padding: 30px; margin-top: 40px;
+      box-shadow: 0 6px 20px rgba(122,31,46,0.12);
+    }
+    .form-depoimento label { display: block; margin: 15px 0 5px; font-weight: bold; color: var(--bordô); }
+    .form-depoimento input, .form-depoimento textarea {
+      width: 100%; padding: 12px; border: 2px solid var(--magenta-claro); border-radius: 10px;
+      font-family: inherit; font-size: 1rem; resize: vertical; background: var(--branco);
+    }
+    .form-depoimento input:focus, .form-depoimento textarea:focus { outline: none; border-color: var(--magenta); }
+    .form-depoimento .btn-enviar {
+      margin-top: 20px; padding: 14px 35px; background: var(--bordô); color: #fff;
+      border: none; border-radius: 30px; cursor: pointer; font-size: 1rem; transition: 0.3s;
+    }
+    .form-depoimento .btn-enviar:hover { background: var(--magenta); }
+
+    /* ===== RODAPÉ ===== */
+    footer { text-align: center; padding: 30px; color: #a05a6b; font-size: 0.9rem; }
+
+    /* ===== RESPONSIVO ===== */
+    @media (max-width: 600px) {
+      .capa { min-height: 450px; }
+      .pix .qrcode { width: 180px; height: 180px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== FAIXA DE PAPEL PICADO NO TOPO ===== -->
+  <div class="papel-picado"></div>
+
+  <!-- ===== CAPA (só a arte do CLARA, sem texto) ===== -->
+  <header class="capa">
+    <div class="capa-conteudo">
+      <!-- A arte já tem o "CLARA" e o "XV" — nada sobreposto aqui -->
+    </div>
+    <a href="#informacoes" class="seta-rolar" aria-label="Rolar para baixo">↓</a>
+  </header>
+
+  <!-- ===== INFORMAÇÕES DA FESTA ===== -->
+  <section id="informacoes">
+    <div class="info-festa">
+      <h2>Clara & meus quinze</h2>
+      <div class="linha"></div>
+      <div class="data-destaque">02.10.2026 — 19h30</div>
+      <div class="info-item">📍 <span>Espaço Calíssia</span></div>
+      <div class="info-item">📌 <span>BR 282 — Trevo, Chapecó-SC</span></div>
+      <div class="info-item">🗺️ <a href="https://www.google.com/maps/search/?api=1&query=Espa%C3%A7o+Cal%C3%ADssia+BR+282+Trevo+Chapec%C3%B3-SC" target="_blank" rel="noopener">Ver localização no Google Maps</a></div>
+      <div class="acoes">
+        <a href="#presentes" class="cta">Ver Lista de Presentes</a>
+        <a href="#rsvp" class="cta-rsvp">✅ Confirmar Presença</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CARTA DOS PAIS ===== -->
+  <section>
+    <div class="titulo-secao">
+      <h2>Uma Carta dos Pais</h2>
+      <div class="linha"></div>
+    </div>
+    <div class="pais">
+      <p>
+        "Nossa querida Clara, hoje você completa 15 anos e nosso coração transborda de orgulho e amor.
+        Vimos você crescer, sorrir, sonhar e se tornar essa jovem incrível que é. Esta festa é uma
+        forma de celebrar tudo o que você representa para nós e para todos que te amam. Que esta
+        noite seja inesquecível, assim como cada momento ao seu lado."
+      </p>
+      <div class="assinatura">— Com todo o amor, Papai e Mamãe</div>
+    </div>
+  </section>
+
+  <!-- ===== GALERIA DE FOTOS ===== -->
+  <section id="galeria">
+    <div class="titulo-secao">
+      <h2>Galeria de Fotos</h2>
+      <div class="linha"></div>
+      <p>Um pouquinho da nossa história. 📸</p>
+    </div>
+    <div class="galeria-grid">
+      <a href="foto1.jpg" data-lightbox><img src="foto1.jpg" alt="Foto 1"></a>
+      <a href="foto2.jpg" data-lightbox><img src="foto2.jpg" alt="Foto 2"></a>
+      <a href="foto3.jpg" data-lightbox><img src="foto3.jpg" alt="Foto 3"></a>
+      <a href="foto4.jpg" data-lightbox><img src="foto4.jpg" alt="Foto 4"></a>
+      <a href="foto5.jpg" data-lightbox><img src="foto5.jpg" alt="Foto 5"></a>
+      <a href="foto6.jpg" data-lightbox><img src="foto6.jpg" alt="Foto 6"></a>
+    </div>
+  </section>
+
+  <!-- ===== LISTA DE PRESENTES ===== -->
+  <section id="presentes">
+    <div class="titulo-secao">
+      <h2>Lista de Presentes</h2>
+      <div class="linha"></div>
+      <p>O maior presente é a sua presença. Mas se desejar nos presentear, escolha um mimo abaixo e escaneie o QR Code correspondente. 💝</p>
+    </div>
+    <div class="lista-presentes">
+
+      <div class="cartao-presente">
+        <div class="icone"><img src="mimo.jpg" alt="Um mimo para a Clara"></div>
+        <h3>Um mimo para a Clara</h3>
+        <div class="valor">R$ 100</div>
+        <p>Um gesto de carinho para começar.</p>
+        <div class="qrcode-presente"><img src="qrcode-100.png" alt="QR Code R$ 100"></div>
+        <a href="#pix" class="btn-presente">Presentear</a>
+      </div>
+
+      <div class="cartao-presente">
+        <div class="icone"><img src="beleza.jpg" alt="Dia de beleza"></div>
+        <h3>Dia de beleza</h3>
+        <div class="valor">R$ 150</div>
+        <p>Para realçar ainda mais o brilho da debutante.</p>
+        <div class="qrcode-presente"><img src="qrcode-150.png" alt="QR Code R$ 150"></div>
+        <a href="#pix" class="btn-presente">Presentear</a>
+      </div>
+
+      <div class="cartao-presente">
+        <div class="icone"><img src="compras.jpg" alt="Um passeio de compras"></div>
+        <h3>Um passeio de compras</h3>
+        <div class="valor">R$ 200</div>
+        <p>Uma tarde divertida escolhendo mimos.</p>
+        <div class="qrcode-presente"><img src="qrcode-200.png" alt="QR Code R$ 200"></div>
+        <a href="#pix" class="btn-presente">Presentear</a>
+      </div>
+
+      <div class="cartao-presente">
+        <div class="icone"><img src="look.jpg" alt="Um look especial"></div>
+        <h3>Um look especial</h3>
+        <div class="valor">R$ 250</div>
+        <p>Uma produção perfeita para a noite.</p>
+        <div class="qrcode-presente"><img src="qrcode-250.png" alt="QR Code R$ 250"></div>
+        <a href="#pix" class="btn-presente">Presentear</a>
+      </div>
+
+      <div class="cartao-presente">
+        <div class="icone"><img src="sonhos.jpg" alt="Um presente dos sonhos"></div>
+        <h3>Um presente dos sonhos</h3>
+        <div class="valor">R$ 300</div>
+        <p>Um desejo que vai se realizar.</p>
+        <div class="qrcode-presente"><img src="qrcode-300.png" alt="QR Code R$ 300"></div>
+        <a href="#pix" class="btn-presente">Presentear</a>
+      </div>
+
+      <div class="cartao-presente">
+        <div class="icone"><img src="memorias.jpg" alt="Memórias para guardar"></div>
+        <h3>Memórias para guardar</h3>
+        <div class="valor">R$ 400</div>
+        <p>Momentos que ficarão para sempre.</p>
+        <div class="qrcode-presente"><img src="qrcode-400.png" alt="QR Code R$ 400"></div>
+        <a href="#pix" class="btn-presente">Presentear</a>
+      </div>
+
+      <div class="cartao-presente">
+        <div class="icone"><img src="viagem.jpg" alt="Um pedacinho de uma viagem"></div>
+        <h3>Um pedacinho de uma viagem</h3>
+        <div class="valor">R$ 500</div>
+        <p>Uma aventura inesquecível para celebrar.</p>
+        <div class="qrcode-presente"><img src="qrcode-500.png" alt="QR Code R$ 500"></div>
+        <a href="#pix" class="btn-presente">Presentear</a>
+      </div>
+
+      <div class="cartao-presente">
+        <div class="icone"><img src="desejo.jpg" alt="Realizando um grande desejo"></div>
+        <h3>Realizando um grande desejo</h3>
+        <div class="valor">R$ 700</div>
+        <p>Um sonho importante se tornando realidade.</p>
+        <div class="qrcode-presente"><img src="qrcode-700.png" alt="QR Code R$ 700"></div>
+        <a href="#pix" class="btn-presente">Presentear</a>
+      </div>
+
+      <div class="cartao-presente">
+        <div class="icone"><img src="sonho-perto.jpg" alt="Um sonho ficando mais perto"></div>
+        <h3>Um sonho ficando mais perto</h3>
+        <div class="valor">R$ 800</div>
+        <p>Mais um passo rumo ao que ela tanto quer.</p>
+        <div class="qrcode-presente"><img src="qrcode-800.png" alt="QR Code R$ 800"></div>
+        <a href="#pix" class="btn-presente">Presentear</a>
+      </div>
+
+      <div class="cartao-presente">
+        <div class="icone"><img src="inesquecivel.jpg" alt="Um presente inesquecível"></div>
+        <h3>Um presente inesquecível</h3>
+        <div class="valor">R$ 1.000</div>
+        <p>Uma celebração à altura desse momento único.</p>
+        <div class="qrcode-presente"><img src="qrcode-1000.png" alt="QR Code R$ 1.000"></div>
+        <a href="#pix" class="btn-presente">Presentear</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== CONFIRMAR PRESENÇA ===== -->
+  <section id="rsvp">
+    <div class="titulo-secao">
+      <h2>Confirme sua Presença</h2>
+      <div class="linha"></div>
+      <p>Sua presença é o nosso maior presente. Confirme e venha celebrar com a gente! 🎉</p>
+    </div>
+    <div class="form-depoimento">
+      <form onsubmit="confirmarPresenca(event)">
+        <label for="nomeRsvp">Seu nome</label>
+        <input type="text" id="nomeRsvp" placeholder="Digite seu nome" required>
+        <label for="acompanhantes">Número de acompanhantes</label>
+        <input type="number" id="acompanhantes" min="0" max="10" value="0" placeholder="0">
+        <button type="submit" class="btn-enviar">✅ Confirmar Presença</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== PIX ===== -->
+  <section id="pix" class="pix">
+    <h2>💖 Como Enviar seu Presente</h2>
+    <p>Escaneie o QR Code do presente escolhido ou use a chave PIX abaixo.</p>
+    <div class="qrcode">
+      <!-- Substitua pelo seu QR Code PIX -->
+      <img src="qrcode-pix.png" alt="QR Code PIX" onerror="this.parentElement.innerHTML='<span style=\'font-size:3rem;color:#7a1f2e;\'>🔗</span>'">
+    </div>
+    <div class="chave" id="chavePix">SUA-CHAVE-PIX-AQUI@exemplo.com</div>
+    <br>
+    <button class="copiar" onclick="copiarChave()">📋 Copiar Chave PIX</button>
+    <p style="margin-top:20px;font-size:0.9rem;">Após transferir, deixe um depoimento abaixo para a aniversariante! 💌</p>
+  </section>
+
+  <!-- ===== DEPOIMENTOS DOS CONVIDADOS ===== -->
+  <section>
+    <div class="titulo-secao">
+      <h2>Depoimentos dos Convidados</h2>
+      <div class="linha"></div>
+      <p>Deixe sua mensagem de carinho para a nossa debutante. 💌</p>
+    </div>
+
+    <div class="depoimentos-grid" id="listaDepoimentos">
+      <div class="depoimento">
+        <p>"Que você continue brilhando e realizando todos os seus sonhos. Feliz 15 anos!"</p>
+        <div class="autor">— Vovó Maria</div>
+      </div>
+      <div class="depoimento">
+        <p>"Parabéns, querida! Que sua vida seja tão linda quanto você. Beijos!"</p>
+        <div class="autor">— Tia Ana</div>
+      </div>
+    </div>
+
+    <div class="form-depoimento">
+      <h3 style="color:var(--bordô);">Deixe seu depoimento</h3>
+      <form onsubmit="enviarDepoimento(event)">
+        <label for="nome">Seu nome</label>
+        <input type="text" id="nome" placeholder="Digite seu nome" required>
+        <label for="mensagem">Sua mensagem</label>
+        <textarea id="mensagem" rows="4" placeholder="Escreva seu carinho para a aniversariante..." required></textarea>
+        <button type="submit" class="btn-enviar">💌 Enviar Depoimento</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    Feito com 💖 para uma debutante muito especial • Clara & meus quinze • 02.10.2026 • Espaço Calíssia, Chapecó-SC
+  </footer>
+
+  <script>
+    // Copiar chave PIX
+    function copiarChave() {
+      const chave = document.getElementById('chavePix').textContent.trim();
+      navigator.clipboard.writeText(chave).then(() => {
+        const btn = document.querySelector('.copiar');
+        btn.textContent = '✅ Chave copiada!';
+        setTimeout(() => btn.textContent = '📋 Copiar Chave PIX', 2000);
+      });
+    }
+
+    // Confirmar presença via WhatsApp
+    function confirmarPresenca(event) {
+      event.preventDefault();
+      const nome = document.getElementById('nomeRsvp').value;
+      const acompanhantes = document.getElementById('acompanhantes').value;
+      // Substitua pelo número dos pais com DDI (ex: 55 + DDD + número)
+      const whatsapp = '55XXXXXXXXXXX';
+      const texto = encodeURIComponent(`🎉 Confirmação de presença!\n\nNome: ${nome}\nAcompanhantes: ${acompanhantes}\n\nEvento: Clara & meus quinze — 02.10.2026, 19h30, Espaço Calíssia`);
+      window.open(`https://wa.me/${whatsapp}?text=${texto}`, '_blank');
+    }
+
+    // Enviar depoimento via WhatsApp
+    function enviarDepoimento(event) {
+      event.preventDefault();
+      const nome = document.getElementById('nome').value;
+      const mensagem = document.getElementById('mensagem').value;
+      // Substitua pelo número dos pais com DDI (ex: 55 + DDD + número)
+      const whatsapp = '55XXXXXXXXXXX';
+      const texto = encodeURIComponent(`💌 Depoimento para a aniversariante:\n\n"${mensagem}"\n\n— ${nome}`);
+      window.open(`https://wa.me/${whatsapp}?text=${texto}`, '_blank');
+      document.getElementById('nome').value = '';
+      document.getElementById('mensagem').value = '';
+    }
+
+    // Galeria - lightbox
+    document.querySelectorAll('[data-lightbox]').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const img = document.createElement('img');
+        img.src = this.getAttribute('href');
+        const box = document.createElement('div');
+        box.className = 'lightbox ativa';
+        box.innerHTML = '<button class="fechar">×</button>';
+        box.appendChild(img);
+        document.body.appendChild(box);
+        box.querySelector('.fechar').addEventListener('click', () => box.remove());
+        box.addEventListener('click', function(e) {
+          if (e.target === box) box.remove();
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
